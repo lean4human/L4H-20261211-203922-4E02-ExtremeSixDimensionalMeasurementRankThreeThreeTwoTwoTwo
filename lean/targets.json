@@ -24,6 +24,30 @@
           "value": "该问题明确了原作者对极端量子测量的秩组合进行分类时留下的六维情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The five required entries ensure a positive outcome count. Zero outcomes may be removed because both effects in a positive semidefinite midpoint decomposition of zero must vanish.",
+        "correspondence": {
+          "conclusion": "Some finite family satisfies the midpoint extremality condition with the specified multiplicities for all effects of rank at least two.",
+          "correspondence": "Finite labels can be enumerated and the paper fixes an orthonormal basis. The matrix rank multiset is equivalent to the compressed descending list after omitting low ranks.",
+          "definitions": "Section Two on page two gives finite positive operator-valued measures and midpoint extremality. Section Three on page four supplies the descending rank list with its multiplicity convention.",
+          "hypotheses": "The outcome set is finite, each effect is positive semidefinite, and the effects add to the identity. The comparison POVMs obey these same conditions on the same labels.",
+          "reviewer": "site-review-6sBPfT_GP2UtBD6k4v26m3_5Il8_LN3hnOCrVzD2eks",
+          "scope": "The target covers the six-dimensional question from the original paper. The neighbouring five- and seven-dimensional paragraphs specify separate rank vectors.",
+          "source_statement": "Section Four on page six of the first arXiv version singles out the existence of an extreme measurement in complex dimension six with two rank-three effects and three rank-two effects."
+        },
+        "dependencies": "The target imports Mathlib for complex matrices, matrix positivity and rank, finite sums and multisets. The source definitions and rank convention suffice for the correspondence.",
+        "domains": "All finite outcome counts are considered and every effect is a complex square matrix of size six. The two comparison POVMs share the chosen labels.",
+        "evidence": {
+          "audit_sha256": "84be632de1749e6b759344dc28de970fce1ab5c680c9bd8ba568095de1641083",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd136d2bbed677a49d55cb0ace1d51420464d39f10e337f2fef98321dd4458a9"
+        },
+        "nonvacuity": "A witness must satisfy the normalized measurement predicate and realize all five required ranks. Midpoint extremality is tested against all admissible pairs.",
+        "preparer": "site-publication-093dec23725c0c76f09a092f103b705a94da35b4",
+        "reviewer": "site-review-6sBPfT_GP2UtBD6k4v26m3_5Il8_LN3hnOCrVzD2eks",
+        "source_sha256": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521",
+        "target_digest": "f50e0197705d6e3302869721f85e7160efbf4f0f921b11f0d80e3c91dc6994e0"
+      },
       "source": {
         "authors": [
           "Erkka Haapasalo",
@@ -35,7 +59,7 @@
         "revision": "093dec23725c0c76f09a092f103b705a94da35b4",
         "sha256": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f50e0197705d6e3302869721f85e7160efbf4f0f921b11f0d80e3c91dc6994e0"
     }
   }
