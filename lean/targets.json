@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203922-4E02-ExtremeSixDimensionalMeasurementRankThreeThreeTwoTwoTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite-outcome extreme positive operator-valued measure on $\\mathbb{C}^6$ whose multiset of effect ranks at least two is exactly $\\{\\!\\{3,3,2,2,2\\}\\!\\}$? In the authors’ notation this is $(3_2,2_3)_6$. Rank-one effects are allowed, and the finite number of outcomes is part of the existence question.",
+          "title": "Extreme six-dimensional POVMs with two rank-three effects and three rank-two effects",
+          "value": "The question isolates the remaining six-dimensional case in the authors’ classification of rank combinations of extreme quantum measurements."
+        },
+        "zh": {
+          "statement": "复六维空间 $\\mathbb{C}^6$ 上，是否存在一个有限结果的极端正算子值测度，使秩至少为二的效应的秩恰好构成多重集 $\\{\\!\\{3,3,2,2,2\\}\\!\\}$？原作者将这个秩向量记为 $(3_2,2_3)_6$。允许有秩一效应，有限结果的个数也由存在量词决定。",
+          "title": "具有两个秩三效应和三个秩二效应的六维极端 POVM",
+          "value": "该问题明确了原作者对极端量子测量的秩组合进行分类时留下的六维情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Erkka Haapasalo",
+          "Juha-Pekka Pellonpää"
+        ],
+        "locator": "First arXiv version, Section Four, page six, last sentence of the paragraph on dimension six. The definitions are in Section Two, page two, and Section Three, page four, immediately before Theorem Two.",
+        "path": "README.md",
+        "prior_credit": "Erkka Haapasalo and Juha-Pekka Pellonpää identified the remaining six-dimensional case in their first arXiv version.",
+        "revision": "093dec23725c0c76f09a092f103b705a94da35b4",
+        "sha256": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521"
+      },
+      "state": "preparing",
+      "target_digest": "f50e0197705d6e3302869721f85e7160efbf4f0f921b11f0d80e3c91dc6994e0"
+    }
+  }
 }
