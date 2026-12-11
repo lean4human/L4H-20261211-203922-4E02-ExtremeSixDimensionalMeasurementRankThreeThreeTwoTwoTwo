@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The manuscript requires a positive outcome count. The multiset equality forces at least five outcomes, so the natural number encoding already enforces positivity.",
+      "clause": "finite-six-dimensional-existence",
+      "conclusion": "The proposition asks for an affirmative existence witness of the exact type singled out by the authors in the six-dimensional paragraph.",
+      "definitions": "Each effect acts on a complex six-dimensional Hilbert space. Choosing its orthonormal basis identifies the operator with a square complex matrix with six rows.",
+      "dependencies": "The statement uses the standard complex number field, finite indexing and square matrices from Mathlib. The paper fixes an orthonormal basis in Section Two.",
+      "hypotheses": "The outcome set is finite and the ambient space is fixed to dimension six. The remaining conditions on the witness are specified in the ensuing conjunction.",
+      "nonvacuity": "The existential must supply a concrete matrix family that simultaneously satisfies positivity, normalization, midpoint extremality and the specified multiplicities.",
+      "quantifiers": "The natural number of outcomes and the entire family of effects are jointly existentially quantified. Every finite outcome set can be relabelled by a finite ordinal.",
+      "scope_and_credit": "Haapasalo and Pellonpää identify this remaining six-dimensional case in Section Four on page six of their first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness includes the zero operator. An empty family sums to zero, which differs from the identity matrix in dimension six.",
+      "clause": "positive-normalized-effects",
+      "conclusion": "The two conjuncts assert precisely that the family is a positive operator-valued measure on the given space and outcome set.",
+      "definitions": "Matrix positive semidefiniteness encodes positivity of the operator, and the matrix unit is the identity on the chosen six-dimensional space.",
+      "dependencies": "The local predicate uses Mathlib matrix positivity under complex order and a finite sum, mirroring the paper's definition at the start of Section Two.",
+      "hypotheses": "Both the semidefinite condition and the identity sum are required of the witness. The same local predicate qualifies each alternative family in the extremality test.",
+      "nonvacuity": "Normalization prevents an all-zero choice, while the rank conjunct separately requires five effects above rank one.",
+      "quantifiers": "For a chosen outcome count and a family on that index set, positivity is checked for every labelled effect and normalization sums over the entire index set.",
+      "scope_and_credit": "The original paper presents the finite-measure definition on page two, and the six-dimensional specialization follows its fixed-basis convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using the same label set fixes the outcome count in each comparison. Scaling a sum by the complex scalar one half is the pointwise average used in the paper.",
+      "clause": "midpoint-extremality",
+      "conclusion": "Equality of each factor to the original family encodes the paper's three-way equality, since equality of the two factors then follows by transitivity.",
+      "definitions": "Midpoint extremality means that the only decomposition into the average of two POVMs in this convex set has both factors equal to the original family.",
+      "dependencies": "Function equality encodes coincidence on all outcomes, and the midpoint uses matrix addition and scalar multiplication as in the definition following Equation Two dot One.",
+      "hypotheses": "Both families must satisfy the same positive semidefinite and normalization conditions as the witness, and the pointwise midpoint identities must hold.",
+      "nonvacuity": "The original family itself yields a valid midpoint pair. Extremality imposes the additional requirement that every pair with that midpoint coincides with it.",
+      "quantifiers": "The target universally quantifies both comparison families on the same finite labels, and the midpoint premise itself quantifies all outcomes.",
+      "scope_and_credit": "The audit follows the definition on page two of the source. The equivalent operator independence criteria belong to the original paper's background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any further effect of rank two or three, or any effect of higher rank, would add an entry and violate the required multiset equality.",
+      "clause": "rank-multiplicities",
+      "conclusion": "The target realizes the rank vector named in the six-dimensional paragraph, with each rank recorded as many times as it occurs.",
+      "definitions": "Finite-dimensional operator rank equals matrix rank in an orthonormal basis. The multiset preserves repetition and expresses the same rank information as the sorted list.",
+      "dependencies": "The target uses Mathlib's matrix rank and multiset operations. The compressed repetition convention is explained on page four before Theorem Two.",
+      "hypotheses": "Ranks of at least two are retained and compared with exactly two copies of rank three and three copies of rank two.",
+      "nonvacuity": "The exact multiplicities enforce at least five distinct outcome labels and prevent an empty or purely rank-one family from meeting the rank requirement.",
+      "quantifiers": "The rank calculation visits every outcome index of the witnessed family. Equality with the prescribed multiset accounts for every effect whose rank is at least two.",
+      "scope_and_credit": "The two multiplicities and dimension are taken from the authors' sentence ending the six-dimensional discussion on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero effect, positivity forces both midpoint summands to be zero. Deleting or restoring zero outcomes therefore preserves normalization and extremality.",
+      "clause": "low-rank-effects-and-labels",
+      "conclusion": "Rank-one effects are permitted and all ranks of at least two must occur with exactly the required multiplicities for the existence question.",
+      "definitions": "The paper suppresses rank-one effects in its displayed rank vector. The target also suppresses zero effects, which can be deleted from the outcome set.",
+      "dependencies": "The finite universe supplies one copy of each label, and multiset mapping and filtering preserve the multiplicities of retained ranks.",
+      "hypotheses": "Every retained and discarded effect still has to satisfy the POVM predicate. The discarded effects contribute to the identity sum and share the same midpoint test.",
+      "nonvacuity": "Zero and rank-one effects cannot meet any of the five required entries. The surviving outcomes remain a positive finite family after zero labels are discarded.",
+      "quantifiers": "The multiset maps one rank per outcome before filtering, so repeated ranks retain one entry for each label and the number of low-rank effects is left open.",
+      "scope_and_credit": "The rank convention is the original authors' convention from Section Three on page four. The zero-effect observation explains the matrix encoding of that convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd136d2bbed677a49d55cb0ace1d51420464d39f10e337f2fef98321dd4458a9",
+  "repository": "lean4human/L4H-20261211-203922-4E02-ExtremeSixDimensionalMeasurementRankThreeThreeTwoTwoTwo",
+  "reviewer_operation": "site-review-6sBPfT_GP2UtBD6k4v26m3_5Il8_LN3hnOCrVzD2eks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The finite existential question at the end of the six-dimensional paragraph on page six is paired with the full measure and midpoint definitions from page two and the rank convention from page four. The frozen statement includes the same complex dimension, arbitrary finite outcome count, semidefinite normalization, comparison families with identical labels, and exact ranks with multiplicity. Removing zero outcomes leaves the existence question equivalent. The first-version paper gives general packing for this vector and requires symmetric packing for Theorem Seven.",
+  "source_digest": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521",
+  "target_id": "proposition"
+}
