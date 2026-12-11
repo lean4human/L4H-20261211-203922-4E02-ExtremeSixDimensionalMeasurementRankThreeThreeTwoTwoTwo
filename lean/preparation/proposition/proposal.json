@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite-outcome extreme positive operator-valued measure on $\\mathbb{C}^6$ whose multiset of effect ranks at least two is exactly $\\{\\!\\{3,3,2,2,2\\}\\!\\}$? In the authors’ notation this is $(3_2,2_3)_6$. Rank-one effects are allowed, and the finite number of outcomes is part of the existence question.",
+      "id": "finite-six-dimensional-existence",
+      "lean_fragment": "let Effect := Matrix (Fin 6) (Fin 6) ℂ\n  ∃ (n : ℕ) (M : Fin n → Effect),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $N$, a family $M=(M_j)_{j=1}^{N}$ of complex $6\\times6$ matrices is a POVM if each $M_j$ is positive semidefinite and $\\sum_{j=1}^{N} M_j=I_6$.",
+      "id": "positive-normalized-effects",
+      "lean_fragment": "let isPOVM (P : Fin n → Effect) : Prop :=\n      (∀ j, Matrix.PosSemidef (P j)) ∧ Finset.univ.sum P = (1 : Effect)\n    isPOVM M ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a POVM is extreme if for every pair of POVMs $A=(A_j)_{j=1}^{N}$ and $B=(B_j)_{j=1}^{N}$ on the same outcome set, the identities\n$$\nM_j=\\frac{A_j+B_j}{2}\\qquad (1\\le j\\le N)\n$$\nimply $A=B=M$.",
+      "id": "midpoint-extremality",
+      "lean_fragment": "(∀ A B : Fin n → Effect,\n        isPOVM A → isPOVM B →\n        (∀ j, M j = (1 / 2 : ℂ) • (A j + B j)) →\n        A = M ∧ B = M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose multiset of effect ranks at least two is exactly $\\{\\!\\{3,3,2,2,2\\}\\!\\}$? In the authors’ notation this is $(3_2,2_3)_6$.",
+      "id": "rank-multiplicities",
+      "lean_fragment": "((Finset.univ : Finset (Fin n)).val.map (fun j => Matrix.rank (M j))).filter\n        (fun r => 2 ≤ r) = ({3, 3, 2, 2, 2} : Multiset ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank multiset counts each outcome separately and omits effects of rank zero or one.",
+      "id": "low-rank-effects-and-labels",
+      "lean_fragment": "((Finset.univ : Finset (Fin n)).val.map (fun j => Matrix.rank (M j))).filter\n        (fun r => 2 ≤ r) = ({3, 3, 2, 2, 2} : Multiset ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-093dec23725c0c76f09a092f103b705a94da35b4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement isolates this existence question and specifies positive semidefinite effects, identity normalization, midpoint extremality and the exact rank multiplicities.",
+      "credit": "Erkka Haapasalo and Juha-Pekka Pellonpää identify the six-dimensional question at the end of the relevant paragraph in Section Four of the first arXiv version.",
+      "motivation": "The authors’ low-dimensional classification leaves open whether an extreme quantum measurement in complex dimension six can have two effects of rank three and three effects of rank two.",
+      "statement": "Does there exist a finite-outcome extreme positive operator-valued measure on $\\mathbb{C}^6$ whose multiset of effect ranks at least two is exactly $\\{\\!\\{3,3,2,2,2\\}\\!\\}$? In the authors’ notation this is $(3_2,2_3)_6$. Rank-one effects are allowed, and the finite number of outcomes is part of the existence question.",
+      "title": "Extreme six-dimensional POVMs with two rank-three effects and three rank-two effects"
+    },
+    "zh": {
+      "contribution": "形式化陈述固定了这一存在性问题，明确要求各效应半正定、总和为单位算子、测度满足中点极端性，并按结果精确记录秩的重数。",
+      "credit": "Erkka Haapasalo 和 Juha-Pekka Pellonpää 在论文第一版预印本第四节的六维段落末句提出了这一问题。",
+      "motivation": "原作者在分类低维极端量子测量的秩组合时，留下了一个关于复六维空间的问题，即两个秩三效应和三个秩二效应能否同时出现在一个极端测量中。",
+      "statement": "复六维空间 $\\mathbb{C}^6$ 上，是否存在一个有限结果的极端正算子值测度，使秩至少为二的效应的秩恰好构成多重集 $\\{\\!\\{3,3,2,2,2\\}\\!\\}$？原作者将这个秩向量记为 $(3_2,2_3)_6$。允许有秩一效应，有限结果的个数也由存在量词决定。",
+      "title": "具有两个秩三效应和三个秩二效应的六维极端 POVM"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203922-4E02-ExtremeSixDimensionalMeasurementRankThreeThreeTwoTwoTwo",
+  "review_scope": {
+    "boundary_cases": "The five required entries ensure a positive outcome count. Zero outcomes may be removed because both effects in a positive semidefinite midpoint decomposition of zero must vanish.",
+    "correspondence": {
+      "conclusion": "Some finite family satisfies the midpoint extremality condition with the specified multiplicities for all effects of rank at least two.",
+      "correspondence": "Finite labels can be enumerated and the paper fixes an orthonormal basis. The matrix rank multiset is equivalent to the compressed descending list after omitting low ranks.",
+      "definitions": "Section Two on page two gives finite positive operator-valued measures and midpoint extremality. Section Three on page four supplies the descending rank list with its multiplicity convention.",
+      "hypotheses": "The outcome set is finite, each effect is positive semidefinite, and the effects add to the identity. The comparison POVMs obey these same conditions on the same labels.",
+      "reviewer": "site-review-6sBPfT_GP2UtBD6k4v26m3_5Il8_LN3hnOCrVzD2eks",
+      "scope": "The target covers the six-dimensional question from the original paper. The neighbouring five- and seven-dimensional paragraphs specify separate rank vectors.",
+      "source_statement": "Section Four on page six of the first arXiv version singles out the existence of an extreme measurement in complex dimension six with two rank-three effects and three rank-two effects."
+    },
+    "dependencies": "The target imports Mathlib for complex matrices, matrix positivity and rank, finite sums and multisets. The source definitions and rank convention suffice for the correspondence.",
+    "domains": "All finite outcome counts are considered and every effect is a complex square matrix of size six. The two comparison POVMs share the chosen labels.",
+    "nonvacuity": "A witness must satisfy the normalized measurement predicate and realize all five required ranks. Midpoint extremality is tested against all admissible pairs.",
+    "preparer": "site-publication-093dec23725c0c76f09a092f103b705a94da35b4",
+    "reviewer": "site-review-6sBPfT_GP2UtBD6k4v26m3_5Il8_LN3hnOCrVzD2eks",
+    "source_sha256": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521",
+    "target_digest": "f50e0197705d6e3302869721f85e7160efbf4f0f921b11f0d80e3c91dc6994e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Erkka Haapasalo",
+      "Juha-Pekka Pellonpää"
+    ],
+    "locator": "First arXiv version, Section Four, page six, last sentence of the paragraph on dimension six. The definitions are in Section Two, page two, and Section Three, page four, immediately before Theorem Two.",
+    "path": "README.md",
+    "prior_credit": "Erkka Haapasalo and Juha-Pekka Pellonpää identified the remaining six-dimensional case in their first arXiv version.",
+    "revision": "093dec23725c0c76f09a092f103b705a94da35b4",
+    "sha256": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521"
+  },
+  "source_digest": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521",
+  "sources": {
+    "README.md": {
+      "sha256": "034210567dc674b15392962764cdd88e9ceb91c5513c39e5cb75e64cfbdeb521"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder in\ndef wishpool_target_prop : Prop :=\n  let Effect := Matrix (Fin 6) (Fin 6) ℂ\n  ∃ (n : ℕ) (M : Fin n → Effect),\n    let isPOVM (P : Fin n → Effect) : Prop :=\n      (∀ j, Matrix.PosSemidef (P j)) ∧ Finset.univ.sum P = (1 : Effect)\n    isPOVM M ∧\n      (∀ A B : Fin n → Effect,\n        isPOVM A → isPOVM B →\n        (∀ j, M j = (1 / 2 : ℂ) • (A j + B j)) →\n        A = M ∧ B = M) ∧\n      ((Finset.univ : Finset (Fin n)).val.map (fun j => Matrix.rank (M j))).filter\n        (fun r => 2 ≤ r) = ({3, 3, 2, 2, 2} : Multiset ℕ)\n",
+    "state": "preparing",
+    "target_digest": "f50e0197705d6e3302869721f85e7160efbf4f0f921b11f0d80e3c91dc6994e0"
+  },
+  "target_id": "proposition"
+}
